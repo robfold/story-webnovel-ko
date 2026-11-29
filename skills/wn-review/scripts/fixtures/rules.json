@@ -1,0 +1,12 @@
+{
+  "work": "시험용 작품",
+  "length": { "count": "with-spaces", "min": 4000, "target": 5000, "source": "시험용 바이블 「판매처·분량·주기」" },
+  "forbidden": [
+    { "id": "T-LEVELUP", "pattern": "레벨업", "label": "지문의 「레벨업」(상태창과 대사에서만 쓴다)", "source": "시험용 바이블 「문체 기준」", "scope": "narration" }
+  ],
+  "limits": [
+    { "id": "T-SIGH", "pattern": "한숨을\\s*(쉬|내쉬)", "max": 2, "label": "한숨 묘사", "source": "시험용 바이블 「문체 기준」" }
+  ],
+  "openingWall": { "maxChars": 800, "source": "시험용 바이블 「장르 계약」" },
+  "sameEndRun": 3
+}

@@ -1,0 +1,20 @@
+{
+  "checkers": [
+    {
+      "checker": "check-card.mjs",
+      "cases": [
+        { "name": "맞는 카드", "args": ["fixtures/good-card.md"], "clean": "all", "exit": 0 },
+        { "name": "틀린 카드(불법 공유 출처·1화 없는 범위·날짜 빔·칸 누락·칸 빔·1화 절단 줄 없음·받는 법 빔·위치 빔·회차 없는 위치·긴 인용·인용 셋·숫자 없는 근거·유형 밖 절단)", "args": ["fixtures/bad-card.md"], "planted": { "C-SOURCE": 1, "C-RANGE": 1, "C-EMPTY": 5, "C-LOC": 2, "C-QUOTE": 2, "C-READ": 1, "C-CUT": 1, "C-NOT-MOVE": 1 }, "exit": 1 },
+        { "name": "제안만 나오는 카드(추측 말·빈 옮길 것·긴 칸·빈 옮기지 않는 것)", "args": ["fixtures/bad-card-advice.md"], "planted": { "C-GUESS": 1, "C-MECH": 1, "C-LONG": 1, "C-NOT-MOVE": 1 }, "exit": 0 }
+      ],
+      "sync": { "kind": "first-column", "list": ["cells"], "doc": "../references/anatomy-card.md", "heading": "칸" }
+    },
+    {
+      "checker": "check-card.mjs",
+      "cases": [
+        { "name": "내 회차 잰 값(stats)", "args": ["stats", "fixtures/my-ep-001.md"], "clean": "all", "exit": 0 }
+      ],
+      "sync": { "kind": "codes-mentioned", "list": ["--list"], "doc": "../references/anatomy-card.md" }
+    }
+  ]
+}

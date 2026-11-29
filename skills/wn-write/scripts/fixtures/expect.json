@@ -1,0 +1,32 @@
+{
+  "checkers": [
+    {
+      "checker": "check.mjs",
+      "cases": [
+        { "name": "맞는 바이블", "args": ["bible", "fixtures/good-bible.md"], "clean": "all", "exit": 0 },
+        { "name": "절 없음·한계와 대가 없음·긴 한 줄 소개", "args": ["bible", "fixtures/bad-bible.md"], "planted": { "D-BIBLE": 1, "D-WEAPON": 2, "D-LOGLINE": 1 }, "exit": 1 },
+        { "name": "맞는 설계", "args": ["design", "fixtures/good-design.md"], "clean": "all", "exit": 0 },
+        { "name": "칸 없음·사이다 이유 없음·절단 유형 밖·안 될 일 없음·장면 셋·긴 칸·등급 밖·작가 답 전", "args": ["design", "fixtures/bad-design-a.md"], "planted": { "D-FIELD": 1, "D-SAIDA": 1, "D-CUT": 1, "D-MUST": 1, "D-SCENE-MANY": 1, "D-LONG": 1, "D-NEW": 1, "D-ASK": 1 }, "exit": 1 },
+        { "name": "1화 절단 없음·장면 표 열·새 요소 절 없음·작가 결정 절 없음·반드시 일어날 일 빔", "args": ["design", "fixtures/bad-design-first.md"], "planted": { "D-CUT-FIRST": 1, "D-SCENE": 1, "D-NEW": 1, "D-FIELD": 1, "D-MUST": 1 }, "exit": 1 },
+        { "name": "맞는 본문", "args": ["body", "fixtures/good-body.md", "--design", "fixtures/good-design.md"], "clean": "all", "exit": 0 },
+        { "name": "목표 ±20% 밖", "args": ["body", "fixtures/good-body.md", "--min", "1000", "--target", "2000"], "planted": { "B-LENGTH-RANGE": 1 }, "exit": 0 },
+        { "name": "노벨피아식 하한", "args": ["body", "fixtures/good-body.md", "--count", "novelpia"], "planted": { "B-LENGTH": 1 }, "exit": 1 },
+        { "name": "머리줄·제목·추가 제목·분량·복붙·공정어·문단 벽·대사 섞임", "args": ["body", "fixtures/bad-body.md", "--design", "fixtures/good-design.md"], "planted": { "B-META": 1, "B-TITLE": 1, "B-HEADING": 1, "B-LENGTH": 1, "B-COPY": 1, "B-ENG": 1, "B-ENG-SOFT": 1, "B-WALL": 1, "B-MIX": 1 }, "exit": 1 },
+        { "name": "제목 회차 번호가 설계와 다르다", "args": ["body", "fixtures/bad-title-num.md", "--design", "fixtures/good-design.md"], "planted": { "B-TITLE": 1 }, "exit": 1 }
+      ],
+      "sync": { "kind": "first-column", "list": ["--list"], "doc": "../references/checks.md", "heading": "설계·본문 검사" }
+    },
+    {
+      "checker": "check-ledger.mjs",
+      "cases": [
+        { "name": "맞는 원장", "args": ["fixtures/good-ledger.md"], "clean": "all", "exit": 0 },
+        { "name": "표 빠짐·빈 칸", "args": ["fixtures/bad-ledger-table.md"], "planted": { "L-TABLE": 1, "L-EMPTY": 1 }, "exit": 1 },
+        { "name": "ID·숫자·상태·거두기·회차 순서·절단·1화 절단·없는 ID", "args": ["fixtures/bad-ledger-values.md"], "planted": { "L-ID": 2, "L-NUM": 1, "L-STATUS": 1, "L-HARVEST": 2, "L-EPISODE": 1, "L-CUT": 1, "L-CUT-FIRST": 1, "L-REF": 1 }, "exit": 1 },
+        { "name": "지난 떡밥·고구마 연속", "args": ["fixtures/bad-ledger-advice.md"], "planted": { "L-OVERDUE": 1, "L-GOGUMA": 1 }, "exit": 0 },
+        { "name": "원장 분량과 본문 분량이 같다(고친 판 고르기, 설계 파일 건너뛰기)", "args": ["fixtures/ledger-ep-good.md", "--episodes", "fixtures/ledger-episodes"], "clean": "all", "exit": 0 },
+        { "name": "분량 차이·회차 파일 없음", "args": ["fixtures/ledger-ep-bad.md", "--episodes", "fixtures/ledger-episodes"], "planted": { "L-LENGTH-DIFF": 2 }, "exit": 0 }
+      ],
+      "sync": { "kind": "first-column", "list": ["--list"], "doc": "../references/checks.md", "heading": "원장 검사" }
+    }
+  ]
+}

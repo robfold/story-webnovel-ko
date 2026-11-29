@@ -1,0 +1,32 @@
+{
+  "checkers": [
+    {
+      "checker": "scan-episode.mjs",
+      "cases": [
+        { "name": "분량 하한", "args": ["fixtures/bad/length.md"], "planted": { "R-LENGTH": 1 }, "exit": 1 },
+        { "name": "분량 목표 밖", "args": ["--target", "3000", "fixtures/good/002.md"], "planted": { "R-TARGET": 1 }, "exit": 0 },
+        { "name": "지문 금지어·한도(대사 속 금지어는 빼야 한다)", "args": ["--rules", "fixtures/rules.json", "--min", "1", "--target", "0", "fixtures/bad/rules.md"], "planted": { "R-FORBID": 1, "R-LIMIT": 1 }, "exit": 1 },
+        { "name": "제목 줄 모양·본문 안 제목", "args": ["--min", "1", "--target", "0", "fixtures/bad/title.md"], "planted": { "R-TITLE": 2 }, "exit": 1 },
+        { "name": "파일 이름 번호와 회차 번호", "args": ["--min", "1", "--target", "0", "fixtures/bad/009.md"], "planted": { "R-TITLE": 1 }, "exit": 1 },
+        { "name": "회차 번호 거꾸로", "args": ["fixtures/good/002.md", "fixtures/good/001.md"], "planted": { "R-ORDER": 1 }, "exit": 1 },
+        { "name": "회차 건너뜀(제안)", "args": ["--min", "1", "--target", "0", "fixtures/good/001.md", "fixtures/bad/rules.md"], "planted": { "R-ORDER": 1 }, "exit": 0 },
+        { "name": "세 회차가 같은 끝 모양", "args": ["--min", "1", "--target", "0", "fixtures/bad/end-a.md", "fixtures/bad/end-b.md", "fixtures/bad/end-c.md"], "planted": { "R-SAME-END": 1 }, "exit": 0 },
+        { "name": "두 회차의 마지막 문장이 같다", "args": ["--min", "1", "--target", "0", "fixtures/bad/last-a.md", "fixtures/bad/last-b.md"], "planted": { "R-SAME-END": 1 }, "exit": 0 },
+        { "name": "앞 화 요약 표지", "args": ["--min", "1", "--target", "0", "fixtures/bad/recap-prev.md", "fixtures/bad/recap-mark.md"], "planted": { "R-RECAP": 1 }, "exit": 0 },
+        { "name": "앞 화 끝을 베껴 시작", "args": ["--min", "1", "--target", "0", "fixtures/bad/recap-prev.md", "fixtures/bad/recap-copy.md"], "planted": { "R-RECAP": 1 }, "exit": 0 },
+        { "name": "1화 설정 벽", "args": ["--min", "1", "--target", "0", "fixtures/bad/wall.md"], "planted": { "R-OPEN-WALL": 1 }, "exit": 0 },
+        { "name": "맞는 회차(규칙 파일, 상태창·대사 속 금지어, 주석·작가 메모 포함)", "args": ["--rules", "fixtures/rules.json", "fixtures/good/001.md", "fixtures/good/002.md"], "clean": "all", "exit": 0 }
+      ],
+      "sync": { "kind": "codes-mentioned", "list": ["--list"], "doc": "../references/rubric.md" }
+    },
+    {
+      "checker": "check-report.mjs",
+      "cases": [
+        { "name": "맞는 보고서(「」 안 「합격」은 빼야 한다)", "args": ["fixtures/report/good-report.md"], "clean": "all", "exit": 0 },
+        { "name": "범위 없음·점수·흐린 위치·원문 없음·빠진 줄·돌려보낼 곳·심사 항목", "args": ["fixtures/report/bad-report.md"], "planted": { "V-SCOPE": 1, "V-SCORE": 3, "V-LOC": 2, "V-QUOTE": 1, "V-FIELD": 1, "V-ROUTE": 2, "V-ITEM": 2 }, "exit": 1 },
+        { "name": "찾은 것이 없는 보고서", "args": ["fixtures/report/bad-report-empty.md"], "planted": { "V-EMPTY": 1 }, "exit": 1 }
+      ],
+      "sync": { "kind": "codes-mentioned", "list": ["--list"], "doc": "../references/rubric.md" }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "story-webnovel-ko",
+  "version": "0.1.0",
+  "private": true,
+  "description": "한국어 장편 웹소설 연재 도구: 훑기·해부, 작품·회차 설계와 집필·연재 원장, AI 티 빼기, 독자 심사",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/selftest.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
